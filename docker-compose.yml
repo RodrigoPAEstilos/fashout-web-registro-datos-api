@@ -1,0 +1,15 @@
+services:
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: fashout-api
+    env_file: .env
+    ports:
+      - "3100:3100"
+    command: ["node", "dist/main.js"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3100/contacts || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
