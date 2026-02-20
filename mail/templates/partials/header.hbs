@@ -1,0 +1,20 @@
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0ea5e9; color:#ffffff;">
+  <tr>
+    <td style="padding:16px 24px;">
+      <table role="presentation" width="100%">
+        <tr>
+          <td style="font-weight:bold;">
+            {{#if brand.logoUrl}}
+              <img src="{{brand.logoUrl}}" alt="{{brand.name}}" height="28" style="vertical-align:middle;border:0;">
+            {{else}}
+              {{brand.name}}
+            {{/if}}
+          </td>
+          <td align="right" style="font-size:12px; opacity:.9;">
+            {{brand.tagline}}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>

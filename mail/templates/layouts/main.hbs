@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{subject}}</title>
+    <style>
+      /* Estilos básicos (se inlinean si inlineCssEnabled=true) */
+      body { margin:0; padding:0; background:#f6f8fb; font-family:Arial,Helvetica,sans-serif; }
+      .wrapper { width:100%; background:#f6f8fb; padding:24px 0; }
+      .container { width:100%; max-width:640px; margin:0 auto; background:#ffffff; border-radius:12px; overflow:hidden; }
+      .content { padding:24px; color:#15202b; font-size:15px; line-height:1.6; }
+      .preheader { display:none !important; visibility:hidden; opacity:0; color:transparent; height:0; width:0; }
+      .muted { color:#6b7280; font-size:12px; }
+      .h1 { font-size:22px; margin:0 0 12px; }
+      .btn { display:inline-block; text-decoration:none; padding:12px 18px; border-radius:8px; background:#2563eb; color:#fff; }
+      .divider { border-top:1px solid #e5e7eb; margin:16px 0; }
+      @media (prefers-color-scheme: dark) {
+        body { background:#0b1220; }
+        .container { background:#0f172a; }
+        .content { color:#e5e7eb; }
+        .muted { color:#94a3b8; }
+        .divider { border-color:#1f2937; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- preheader: texto corto que muchos clientes muestran como “vista previa” -->
+    <div class="preheader">{{preheader}}</div>
+
+    <div class="wrapper">
+      <div class="container">
+        {{> header}}
+
+        <div class="content">
+          {{{body}}}   {{!-- aquí se inyecta el contenido de la vista --}}
+          <div class="divider"></div>
+          {{> footer}}
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

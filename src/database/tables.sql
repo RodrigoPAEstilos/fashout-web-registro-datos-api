@@ -16,7 +16,9 @@ CREATE TABLE contacts (
     device VARCHAR(100),
     is_subscribed BOOLEAN DEFAULT false,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    ubigeo VARCHAR(100),
+    otp VARCHAR(100),
 );
 
 -- Create indexes for common search fields

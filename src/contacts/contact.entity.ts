@@ -32,6 +32,9 @@ export class Contact {
     @Column('text', { array: true, nullable: true })
     categories?: string[] | null;
 
+    @Column()
+    ubigeo: string;
+
     @Column({ name: "user_agent", nullable: true })
     userAgent: string;
 
@@ -55,4 +58,10 @@ export class Contact {
 
     @UpdateDateColumn({ name: "updated_at" })
     updatedAt: Date;
+ 
+    @Column({ name: "otp", nullable: true, select: false })
+    otp: string;
+
+    @Column({ name: "origin_id", default: '1' })
+    originId: string;
 }

@@ -10,7 +10,7 @@ export class ContactsController {
     ) { }
 
     @Post()
-    create(
+    async create(
         @Body() dto: CreateContactDto,
         @Req() req: Request
     ) {
@@ -35,20 +35,34 @@ export class ContactsController {
             device,
         };
 
-        return this.service.create({
+        return await this.service.create({
             ...dto,
             userAgent: meta.userAgent || undefined,
             ipAddress: meta.ipAddress,
             browser: meta.browser || undefined,
             platform: meta.platform || undefined,
             device: meta.device,
-            categories 
+            categories
         });
     }
 
     @Get()
     list() {
         return this.service.findAll();
+    }
+
+    @Post("resend")
+    async resend(
+        @Body() dto: { id: string }
+    ) {
+        return await this.service.resendOtp(dto.id);
+    }
+
+    @Post("verify")
+    async verify(
+        @Body() dto: { id: string, code: string }
+    ) {
+        return await this.service.verifyOtp(dto.code, dto.id);
     }
 
     extractClientIp(req: Request): string | null {

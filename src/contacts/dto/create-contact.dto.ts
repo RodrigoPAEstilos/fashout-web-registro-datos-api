@@ -37,6 +37,10 @@ export class CreateContactDto {
     @IsString({ each: true })
     categories?: string[];
 
+    @IsString()
+    @IsOptional()
+    ubigeo: string;
+
     @IsOptional()
     @IsString()
     userAgent?: string;
@@ -60,4 +64,12 @@ export class CreateContactDto {
     @IsBoolean()
     @IsOptional()
     isSubscribed?: boolean;
+
+    @IsOptional()
+    @IsString()
+    otp?: string;
+
+    @IsString()
+    @IsOptional()
+    originId: string = '1';
 }

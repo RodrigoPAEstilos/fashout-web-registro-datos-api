@@ -1,0 +1,25 @@
+{{! Usa el layout base }}
+{{#> layouts/main subject=subject preheader=preheader }}
+  <h1 class="h1">¡Hola, {{name}}!</h1>
+  <p>
+    Gracias por registrarte en <b>{{brand.name}}</b>. Estamos encantados de tenerte a bordo.
+  </p>
+
+  {{#if code}}
+    <p>
+        Tu código de verificación es: <b>{{code}}</b>
+    </p>
+  {{/if}}
+
+  {{#if actionUrl}}
+    <p>
+      {{> button href=actionUrl label="Confirma tu cuenta"}}
+    </p>
+    
+    <p class="muted">
+        Si el botón no funciona, copia y pega este enlace en tu navegador:<br>
+        {{actionUrl}}
+    </p>
+  {{/if}}
+
+{{/layouts/main}}

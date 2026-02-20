@@ -18,6 +18,7 @@ model Contact {
   carrier     String
   code        String
   categories  String[] // Stores categories as array
+  ubigeo      String
   
   // Browser and tracking data
   userAgent   String?
