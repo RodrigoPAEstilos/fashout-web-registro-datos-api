@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { DataSourceOptions } from 'typeorm';
 import { Contact } from '../contacts/contact.entity';
 import { Legal } from '../legal/legal.entity';
+import { PromoDisney } from '../promo-disney/promo-disney.entity';
 
 const ssl =
     process.env.DB_SSL === 'true'
@@ -20,12 +21,12 @@ const options: DataSourceOptions = {
     username: process.env.DB_USER,
     password: process.env.DB_PASS,
     database: process.env.DB_NAME,
-    entities: [Contact, Legal],
+    entities: [Contact, Legal, PromoDisney],
     synchronize: false,
     ...ssl,
 };
 
 @Module({
-  imports: [TypeOrmModule.forRoot(options)],
+    imports: [TypeOrmModule.forRoot(options)],
 })
-export class DatabaseModule {}
+export class DatabaseModule { }

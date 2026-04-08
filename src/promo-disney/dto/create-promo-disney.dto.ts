@@ -72,4 +72,8 @@ export class CreatePromoDisneyDto {
     @IsString()
     @IsOptional()
     originId: string = '1';
+
+    @IsString()
+    @IsOptional()
+    invoiceNumber?: string;
 }

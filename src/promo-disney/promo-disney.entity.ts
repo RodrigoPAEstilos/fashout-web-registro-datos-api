@@ -59,6 +59,9 @@ export class PromoDisney {
     @Column({ name: 'origin_id', default: '1' })
     originId: string;
 
+    @Column({ name: 'invoice_number', nullable: true })
+    invoiceNumber: string;
+
     @CreateDateColumn({ name: 'created_at' })
     createdAt: Date;
 
